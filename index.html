@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My heart anchored to you, Solace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    transition: background 0.5s ease;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 2.2em;
+    transition: all 0.5s ease;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.5s ease;
+    position: relative;
+    font-weight: 700;
+}
+
+#yesBtn {
+    background-color: #ff4c4c;
+    color: white;
+    z-index: 10;
+}
+
+#noBtn {
+    background-color: #888;
+    color: white;
+    z-index: 10;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you stay with me forever? ❤️</h1>
+
+<div class="buttons">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<script>
+let question = document.getElementById("question");
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+
+let yesSize = 18;
+let clickCount = 0;
+
+const bgColors = [
+    'linear-gradient(45deg, #ff9a9e, #fad0c4)',
+    'linear-gradient(45deg, #a18cd1, #fbc2eb)',
+    'linear-gradient(45deg, #fbc2eb, #a6c1ee)',
+    'linear-gradient(45deg, #ffecd2, #fcb69f)',
+    'linear-gradient(45deg, #cfd9df, #e2ebf0)',
+    'linear-gradient(45deg, #89f7fe, #66a6ff)'
+];
+
+const messages = [
+    "Are you sure?",
+    "Think again... I need you. :(",
+    "ROSIEEEEEE >:(",
+    "You can't escape that easily :p",
+    "No isn't an option for us."
+];
+
+noBtn.addEventListener("click", function() {
+    if (clickCount < messages.length) {
+        question.innerText = messages[clickCount];
+    } else {
+        question.innerText = "You belong with me.";
+    }
+
+    clickCount++; 
+
+    if (clickCount < 5) {
+        yesSize += 22;
+        yesBtn.style.fontSize = yesSize + "px";
+        yesBtn.style.padding = (yesSize/2) + "px " + (yesSize) + "px";
+    }
+
+    if (clickCount === 5) {
+        yesBtn.style.position = 'fixed';
+        yesBtn.style.top = '50%';
+        yesBtn.style.left = '50%';
+        yesBtn.style.transform = 'translate(-50%, -50%) scale(4)';
+        yesBtn.style.width = '90vw';
+        yesBtn.style.height = '40vh';
+        yesBtn.style.fontSize = '6em';
+        yesBtn.style.borderRadius = '20px';
+        yesBtn.style.zIndex = '999';
+    }
+
+    document.body.style.background = bgColors[Math.floor(Math.random() * bgColors.length)];
+});
+
+yesBtn.addEventListener("click", function() {
+    question.innerText = "I knew it. I love you, xx.";
+
+    yesBtn.style.transform = "scale(2) rotate(20deg)";
+    yesBtn.style.transition = "all 0.5s ease";
+
+    setTimeout(() => {
+        window.location.href = "DNAheart.html";
+    }, 1500);
+});
+</script>
+
+</body>
+</html>
